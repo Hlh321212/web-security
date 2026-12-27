@@ -9,11 +9,17 @@
 ├── lab01/      实验一
 ├── lab02/      实验二
 ├─ lab03/      实验三
-├── CleanScope/           软项课设：CleanScope 服务端与设计文档
-│   └── server/           FastAPI 服务端（第 6.2 节接口 1–21）
+├── CleanScope/           软项课设：CleanScope 服务端与扫描引擎
+│   ├── server/           FastAPI 服务端（第 6.2 节接口 1–21）
+│   └── engine/           本地扫描引擎 TDD 示例（scanner.py + 5 条攻击测试）
 ├── CleanScope需求规格说明书.docx
 ├── CleanScope概要设计说明书.docx
 ├── CleanScope接口测试方案与用例.docx
+├── CleanScope测试用例设计.docx        35 条用例（状态迁移/终态幂等/安全攻击/查询组合边界）
+├── CleanScope实现侧测试说明_TDD与变异测试.docx  TDD 红绿重构、五处防护缺口、变异测试判定
+├── 净界CleanScope-案例课第一次课-课后作业.docx  需求评审、验收标准、接口用例
+├── 净界CleanScope-冒烟清单与五站复盘.docx      冒烟六步通过标准与五站评审对照
+├── CleanScope用例表.xlsx             用例明细台账
 ├── 技术选型决策图.png     概要设计 1.2 节选型决策图示
 ├── demo-data/            演示用样本目录（身份证/手机号/银行卡/api_key）
 └── README.md
@@ -28,6 +34,11 @@
 - `CleanScope需求规格说明书.docx`：FR-01～FR-08、SC-01～SC-06、状态机与权限矩阵
 - `CleanScope概要设计说明书.docx`：八章设计 + 追踪矩阵（21 个接口、4 张表、6 处防护）
 - `CleanScope接口测试方案与用例.docx`：接口测试分类、用例与执行记录
+- `CleanScope测试用例设计.docx`：按状态机覆盖推导的 35 条可判定用例，映射 FR/SC 与接口
+- `CleanScope实现侧测试说明_TDD与变异测试.docx`：TDD 顺序、五处防护缺口反例、变异测试有效性判定
+- `净界CleanScope-案例课第一次课-课后作业.docx`：需求 10 项评审、验收标准与接口用例
+- `净界CleanScope-冒烟清单与五站复盘.docx`：冒烟六步通过标准与需求/设计/测试/实现/冒烟五站对照
+- `CleanScope用例表.xlsx`：用例明细台账
 - `技术选型决策图.png`：概要设计 1.2 节技术选型决策图示
 
 ```powershell
@@ -35,6 +46,10 @@ cd CleanScope\server
 python -m pip install -r requirements.txt
 python main.py       # http://127.0.0.1:8000/docs
 python -m pytest -q  # 52 passed
+
+# 本地扫描引擎 TDD 示例（仅依赖标准库 unittest）
+cd ..\engine
+python -m unittest test_scanner -v   # 5 tests OK
 ```
 
 引导账号：系统管理员 `admin / Admin@123456`，安全管理员 `secaudit / Sec@123456`。
