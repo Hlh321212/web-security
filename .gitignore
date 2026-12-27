@@ -24,3 +24,17 @@ build/
 *.pem
 *.key
 database.sql
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# CleanScope 运行期产物（本地库、留痕日志、副本与隔离区）
+CleanScope/server/data/
+CleanScope/server/logs/
+*.db
+*.db-wal
+*.db-shm

@@ -9,8 +9,27 @@
 ├── lab01/      实验一
 ├── lab02/      实验二
 ├─ lab03/      实验三
+├── CleanScope/           软项课设：CleanScope 服务端与设计文档
+│   ├── server/           FastAPI 服务端（第 6.2 节接口 1–21）
+│   └── CleanScope概要设计说明书.docx
+├── demo-data/            演示用样本目录（身份证/手机号/银行卡/api_key）
 └── README.md
 ```
+
+## CleanScope 软项课设
+
+本地敏感文件扫描与脱敏系统，设计见 `CleanScope/CleanScope概要设计说明书.docx`，
+代码见 `CleanScope/server/`（FastAPI + JWT + SQLite，接口 1–21 全部实现）。
+
+```powershell
+cd CleanScope\server
+python -m pip install -r requirements.txt
+python main.py       # http://127.0.0.1:8000/docs
+python -m pytest -q  # 52 passed
+```
+
+引导账号：系统管理员 `admin / Admin@123456`，安全管理员 `secaudit / Sec@123456`。
+扫描白名单默认是当前用户主目录，演示时把 `demo-data` 的路径填进创建任务接口即可。
 
 ## 实验环境
 
