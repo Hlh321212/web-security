@@ -16,6 +16,7 @@
 ├── CleanScope概要设计说明书.docx
 ├── CleanScope接口测试方案与用例.docx
 ├── CleanScope测试用例设计.docx        35 条用例（状态迁移/终态幂等/安全攻击/查询组合边界）
+├── CleanScope可判定验收标准_FR01_FR03_FR05.docx  FR-01/03/05 各一条可判定验收标准（含 SC-04）
 ├── CleanScope实现侧测试说明_TDD与变异测试.docx  TDD 红绿重构、五处防护缺口、变异测试判定
 ├── 净界CleanScope-案例课第一次课-课后作业.docx  需求评审、验收标准、接口用例
 ├── 净界CleanScope-冒烟清单与五站复盘.docx      冒烟六步通过标准与五站评审对照
@@ -35,6 +36,7 @@
 - `CleanScope概要设计说明书.docx`：八章设计 + 追踪矩阵（21 个接口、4 张表、6 处防护）
 - `CleanScope接口测试方案与用例.docx`：接口测试分类、用例与执行记录
 - `CleanScope测试用例设计.docx`：按状态机覆盖推导的 35 条可判定用例，映射 FR/SC 与接口
+- `CleanScope可判定验收标准_FR01_FR03_FR05.docx`：FR-01/FR-03/FR-05 各一条可判定验收标准，其中 AC-03 为 SC-04 安全约束
 - `CleanScope实现侧测试说明_TDD与变异测试.docx`：TDD 顺序、五处防护缺口反例、变异测试有效性判定
 - `净界CleanScope-案例课第一次课-课后作业.docx`：需求 10 项评审、验收标准与接口用例
 - `净界CleanScope-冒烟清单与五站复盘.docx`：冒烟六步通过标准与需求/设计/测试/实现/冒烟五站对照
