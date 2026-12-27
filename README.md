@@ -10,8 +10,11 @@
 ├── lab02/      实验二
 ├─ lab03/      实验三
 ├── CleanScope/           软项课设：CleanScope 服务端与设计文档
-│   ├── server/           FastAPI 服务端（第 6.2 节接口 1–21）
-│   └── CleanScope概要设计说明书.docx
+│   └── server/           FastAPI 服务端（第 6.2 节接口 1–21）
+├── CleanScope需求规格说明书.docx
+├── CleanScope概要设计说明书.docx
+├── CleanScope接口测试方案与用例.docx
+├── 技术选型决策图.png     概要设计 1.2 节选型决策图示
 ├── demo-data/            演示用样本目录（身份证/手机号/银行卡/api_key）
 └── README.md
 ```
@@ -20,6 +23,12 @@
 
 本地敏感文件扫描与脱敏系统，设计见 `CleanScope/CleanScope概要设计说明书.docx`，
 代码见 `CleanScope/server/`（FastAPI + JWT + SQLite，接口 1–21 全部实现）。
+
+配套文档：
+- `CleanScope需求规格说明书.docx`：FR-01～FR-08、SC-01～SC-06、状态机与权限矩阵
+- `CleanScope概要设计说明书.docx`：八章设计 + 追踪矩阵（21 个接口、4 张表、6 处防护）
+- `CleanScope接口测试方案与用例.docx`：接口测试分类、用例与执行记录
+- `技术选型决策图.png`：概要设计 1.2 节技术选型决策图示
 
 ```powershell
 cd CleanScope\server
