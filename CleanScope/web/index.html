@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>净界 CleanScope — 网页端</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">净界 CleanScope <span>本地敏感文件扫描与脱敏系统</span></div>
+    <div class="topbar-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="logoutBtn" class="btn ghost hidden">退出登录</button>
+    </div>
+  </header>
+
+  <!-- 登录 / 注册 -->
+  <section id="loginView" class="center">
+    <div class="card login-card">
+      <h2 id="loginTitle">登录</h2>
+      <div class="tabs">
+        <button class="tab active" data-mode="login">登录</button>
+        <button class="tab" data-mode="register">注册新账号</button>
+      </div>
+      <label>账号
+        <input id="username" type="text" autocomplete="username" placeholder="4-32 位字母、数字或下划线" />
+      </label>
+      <label>口令
+        <input id="password" type="password" autocomplete="current-password" placeholder="8-64 位，含字母与数字" />
+      </label>
+      <button id="authBtn" class="btn primary">登录</button>
+      <p id="authMsg" class="msg"></p>
+      <p class="hint">扫描任务需普通用户账号；管理员账号不参与扫描业务。</p>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <section id="appView" class="hidden container">
+    <div class="toolbar card">
+      <input id="rootPath" type="text" placeholder="待扫描目录绝对路径（须在服务端白名单内）" />
+      <button id="createBtn" class="btn primary">新建扫描</button>
+      <button id="refreshBtn" class="btn">刷新</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>任务列表</h3>
+        <table id="taskTable">
+          <thead>
+            <tr><th>ID</th><th>目录</th><th>状态</th><th>进度</th><th>文件数</th><th>复验</th><th>操作</th></tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+        <p id="taskSummary" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h3>任务详情与命中清单</h3>
+        <div id="detailInfo" class="detail-grid hint">未选择任务</div>
+        <div class="detail-actions">
+          <button id="stopBtn" class="btn">停止</button>
+          <button id="resumeBtn" class="btn">续扫</button>
+          <button id="copyBtn" class="btn">生成脱敏副本</button>
+          <button id="verifyBtn" class="btn">复验副本</button>
+          <button id="deleteBtn" class="btn danger">删除任务</button>
+        </div>
+        <table id="hitTable">
+          <thead>
+            <tr><th>类别</th><th>文件路径</th><th>位置</th><th>脱敏预览</th><th>规则</th></tr>
+          </thead>
+          <tbody id="hitBody"></tbody>
+        </table>
+        <p id="hitSummary" class="hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
