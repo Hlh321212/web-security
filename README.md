@@ -9,8 +9,9 @@
 ├── lab01/      实验一
 ├── lab02/      实验二
 ├─ lab03/      实验三
-├── CleanScope/           软项课设：CleanScope 服务端、客户端与扫描引擎
+├── CleanScope/           软项课设：CleanScope 服务端、网页端、客户端与扫描引擎
 │   ├── server/           FastAPI 服务端（第 6.2 节接口 1–21）
+│   ├── web/             浏览器网页端（原生 HTML/JS，同源托管于 /web）
 │   ├── client/           PyQt6 图形客户端（登录/任务/命中清单/副本复验）
 │   └── engine/           本地扫描引擎 TDD 示例（scanner.py + 5 条攻击测试）
 ├── CleanScope需求规格说明书.docx
@@ -33,6 +34,7 @@
 
 本地敏感文件扫描与脱敏系统，设计见 `CleanScope/CleanScope概要设计说明书.docx`，
 代码见 `CleanScope/server/`（FastAPI + JWT + SQLite，接口 1–21 全部实现）；
+浏览器网页端见 `CleanScope/web/`（原生 HTML/JS，由服务端同源托管）；
 桌面客户端见 `CleanScope/client/`（PyQt6，调用服务端任务接口完成扫描与复验）。
 
 配套文档：
@@ -52,7 +54,7 @@
 ```powershell
 cd CleanScope\server
 python -m pip install -r requirements.txt
-python main.py       # http://127.0.0.1:8000/docs
+python main.py       # 接口文档 /docs；网页端 /web（http://127.0.0.1:8000/web/）
 python -m pytest -q  # 52 passed
 
 # 本地扫描引擎 TDD 示例（仅依赖标准库 unittest）
