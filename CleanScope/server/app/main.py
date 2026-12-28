@@ -1,6 +1,7 @@
 """FastAPI 应用装配：生命周期、统一异常、路由挂载（第 2.1 节服务端结构）。"""
 from __future__ import annotations
 
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -14,8 +15,22 @@ from .core.config import settings
 from .core.database import init_db
 from .core.errors import register_exception_handlers
 
-# 网页端静态页面（与 server 同级的 CleanScope/web 目录）
-WEB_DIR = Path(__file__).resolve().parents[2] / "web"
+
+def _resolve_web_dir() -> Path:
+    """定位网页端静态目录：源码运行取仓库 CleanScope/web；打包后按候选目录查找。"""
+    source = Path(__file__).resolve().parents[2] / "web"
+    candidates = [source]
+    if getattr(sys, "frozen", False):
+        exe_parent = Path(sys.executable).resolve().parent
+        meipass = Path(getattr(sys, "_MEIPASS", exe_parent))
+        candidates = [meipass / "web", exe_parent / "web", exe_parent / "server" / "web"] + candidates
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return source
+
+
+WEB_DIR = _resolve_web_dir()
 
 
 @asynccontextmanager
