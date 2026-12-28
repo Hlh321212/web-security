@@ -2,14 +2,20 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from .api import api_router
 from .core import audit
 from .core.config import settings
 from .core.database import init_db
 from .core.errors import register_exception_handlers
+
+# 网页端静态页面（与 server 同级的 CleanScope/web 目录）
+WEB_DIR = Path(__file__).resolve().parents[2] / "web"
 
 
 @asynccontextmanager
@@ -33,6 +39,15 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)
+
+    # 网页端：静态页面挂在 /web，根路径重定向到网页端
+    if WEB_DIR.is_dir():
+        app.mount("/web", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
+
+    @app.get("/", include_in_schema=False)
+    async def _root():
+        return RedirectResponse(url="/web/")
+
     return app
 
 
