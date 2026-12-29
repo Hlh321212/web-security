@@ -24,6 +24,7 @@
 ├── 净界CleanScope-案例课第一次课-课后作业.docx  需求评审、验收标准、接口用例
 ├── 净界CleanScope-冒烟清单与五站复盘.docx      冒烟六步通过标准与五站评审对照
 ├── CleanScope测试报告.docx           测试执行汇总与结论（52 接口自动化 + 5 引擎用例通过）
+├── CleanScope测试报告.md              测试报告 Markdown 版（内容与 .docx 一致）
 ├── CleanScope用例表.xlsx             用例明细台账
 ├── 技术选型决策图.png     概要设计 1.2 节选型决策图示
 ├── demo-data/            演示用样本目录（身份证/手机号/银行卡/api_key）
@@ -48,6 +49,7 @@
 - `净界CleanScope-案例课第一次课-课后作业.docx`：需求 10 项评审、验收标准与接口用例
 - `净界CleanScope-冒烟清单与五站复盘.docx`：冒烟六步通过标准与需求/设计/测试/实现/冒烟五站对照
 - `CleanScope测试报告.docx`：测试执行汇总与结论（52 条接口自动化 + 5 条引擎用例通过，SC-01～06 覆盖对照与遗留问题）
+- `CleanScope测试报告.md`：测试报告 Markdown 版，内容与 .docx 一致
 - `CleanScope用例表.xlsx`：用例明细台账
 - `技术选型决策图.png`：概要设计 1.2 节技术选型决策图示
 
